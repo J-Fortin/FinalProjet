@@ -1,0 +1,57 @@
+{% extends "base.html" %} 
+{% block title %}Sign Up{% endblock %}
+
+<!-----Sign up Company Template ----->
+
+{% block content %}
+
+<h1 align="center">Company Account Sign Up</h1>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="email">Email*:</label>
+        <input type="email" 
+        class="form-control" 
+        id="email" 
+        name="email"
+        placeholder="Enter email"
+        required>
+    </div>
+    <div class="form-group">
+        <label for="UserName">Company Name*:</label>
+        <input type="text" 
+        class="form-control" 
+        id="CompanyName" 
+        name="CompanyName" 
+        placeholder="Enter Company Name"
+        required>
+    </div>
+    <div class="form-group">
+        <label for="password">Password*:</label>
+        <input type="password" 
+        class="form-control" 
+        id="password1" 
+        name="password1" 
+        placeholder="Enter password"
+        required>
+    </div>
+    <div class="form-group">
+        <label for="password">Confirm Password*:</label>
+        <input type="password" 
+        class="form-control" 
+        id="password2" 
+        name="password2" 
+        placeholder="Confirm password"
+        required>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Sign Up</button>
+</form>
+<div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}

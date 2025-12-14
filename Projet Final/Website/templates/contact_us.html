@@ -1,0 +1,45 @@
+{% extends "base.html" %} 
+{% block title %}Contact Us{% endblock %}
+
+<!-----Contact Us Template ----->
+
+{% block content %}
+
+<form method="POST">
+    <br />
+    <h1 align="center">Contact Us</h1>
+    <div class="form-group">
+        <label for="email">Your Email:</label>
+        <input type="email" 
+        class="form-control" 
+        id="email" 
+        name="email"
+        placeholder="Enter your email"
+        required>
+    </div>
+    <div class="form-group">
+        <label for="message">Your Message:</label>
+        <textarea name="message" 
+        class="form-control" 
+        id="message" 
+        style="overflow:hidden;resize:none;"
+        oninput="this.style.height='auto';this.style.height=this.scrollHeight + 'px';"
+        rows="4"
+        wrap="soft"
+        white-space="pre-wrap"
+        placeholder="Enter your message here"
+        required></textarea>
+    </div>
+    <br /> 
+    <div align="center">
+        <button type ="submit" class="btn btn-primary ">Send Message</button>
+    </div>
+</form>
+<div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}

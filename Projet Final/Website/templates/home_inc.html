@@ -1,0 +1,53 @@
+{% extends "base.html" %} 
+{% block title %}Home{% endblock %}
+
+<!-----Home Company Template ----->
+
+{% block content %}
+<br />
+<h1 align="center">Welcome to Our Website</h1>
+<br />
+<h3 align="left"> This is the list of all the profil!</h3>
+<br />
+<ul class="list-group list-group-flush" id=" "note>
+    <br />
+    <li class="list-group-item active" aria-current="true">All User profiles:</li>
+    <br />
+{% if portfolio %}
+    {% for p in portfolio %}
+    <li class="list-group-item">
+        <h4>{{ p.Name }} </h4>
+        <p><span style="text-decoration: underline;">Expertise:</span> <br/><br/>{{ p.expertise }}</p>
+        <p style = "white-space: pre-line;"><span style="text-decoration: underline;">Description:</span><br/><br/> {{ p.description }}</p>
+        <small class="text-muted float-right">{{ p.date.strftime('%Y-%m-%d') if p.date }}</small><br />
+        <a class = "btn btn-secondary " href="/send_message?user={{p.user_id}}" >Send messagge!</a>
+    </li>
+    <br />
+    {% endfor %}
+{% else %}
+<li class="list-group-item">No portfolios yet.</li>
+<br />
+{% endif %}
+
+    <div align="right">
+        <h5>Change password</h5>
+        <button type="button" class="btn btn-info btn-sm" onclick="changePassword({{ user.id }})">
+            Change Password
+        </button>
+    </div>
+        <div align="Left">
+        <h5> Delete your account</h5>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteCompany({{ current_user.id }})">
+            Delete Account
+        </button>
+        <br />
+        <h5> Warning: This action is irreversible and will not ask for  confirmation!</h5>
+    </div>
+    <div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}

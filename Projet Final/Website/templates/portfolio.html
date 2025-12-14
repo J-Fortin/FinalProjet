@@ -1,0 +1,100 @@
+{% extends "base.html" %} 
+{% block title %}Portfolio{% endblock %}
+
+<!-----Portfolio Template ----->
+
+{% block content %}
+
+{% if user.portfolios|length == 0 or modify == "1" %}
+<br />
+    <h1 align="center">Your portfolio</h1>
+    <form method="POST">
+        <div class="form-group">
+            <label for="Name"> Your name:</label>
+            <input type="text" 
+            class="form-control" 
+            id="Name" 
+            name="Name" 
+            placeholder="Enter user name"
+            required>
+        </div>
+        <br />
+        <div class="form-group">
+            <label for="description">A short description:</label>
+            <textarea
+                class="form-control"
+                id="description"
+                name="description"
+                placeholder="Tell us about yourself"
+                style="overflow:hidden;resize:none;"
+                oninput="this.style.height='auto';this.style.height=this.scrollHeight + 'px';"
+                rows="4"
+                wrap="soft"
+                white-space="pre-wrap"
+                required></textarea>
+        </div>
+        <br />
+        <div class="form-group">
+            <label for="expertise">What are you looking for:</label>
+            <input type="text" 
+            class="form-control" 
+            id="expertrise" 
+            name="expertise" 
+            placeholder="Your expertise"
+            required>
+        </div>
+        <br />
+        <div align="center">
+            <button type ="submit" class="btn btn-primary ">Save</button>
+        </div>
+    </form>
+{%else%}
+<ul class="list-group list-group-flush" id=" "note>
+    <br />
+    <li class="list-group-item active" aria-current="true">Your portfolios:</li>
+    <br /><br />
+    {% for portfolio in user.portfolios %}
+    <h3  style="white-space: normal; overflow-wrap: break-word; word-break: break-word; max-width: 100%;">
+        <span style ="text-decoration: underline">Your name:</span><br/><br/>{{portfolio.Name}}
+        <button type="button" class="close" onClick="deletePortfolio({{ portfolio.id }})">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    </h3>
+    <h3 style="overflow-wrap: break-word; word-break: break-word; max-width: 100%; white-space: pre-line;">
+        <span style ="text-decoration: underline">Your description:</span> <br/><br/>{{ portfolio.description }}</h3>
+    <br />
+    <h3  style="white-space: normal; overflow-wrap: break-word; word-break: break-word; max-width: 100%;">
+        <span style ="text-decoration: underline;">Your expertise:</span> <br/><br/>{{ portfolio.expertise }}</h3>
+    <br />
+    {% endfor %}
+</ul>
+    <div align="center">
+        <h3>Your portfolios are displayed above.</h3>
+        <h5>Click the &times; button to delete a portfolio.<br/> or <br/> click here to modify it!</h5>
+        <button type="button" class="btn btn-primary btn-lg signup-btn" onclick="window.location.href='/portfolio?modify=1'">Modify Portfolio</button>
+    </div>
+
+{% endif %}
+
+    <div align="right">
+        <h5>Change password</h5>
+        <button type="button" class="btn btn-info btn-sm" onclick="changePassword({{ user.id }})">
+            Change Password
+        </button>
+    </div>
+    <div align="Left">
+        <h5> Delete your account</h5>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteUser({{ current_user.id }})">
+            Delete Account
+        </button>
+        <br />
+        <h5> Warning: This action is irreversible and will not ask for  confirmation!</h5>
+    </div>
+<div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+<!-----Sign up Choice Template ----->
+
+{% block content %}
+
+<br />
+<h1 align="center">How are you?</h1>
+<br />
+<div class="signup-choices" align="center">
+    <br />
+	<button type="button" class="btn btn-primary btn-lg signup-btn" onclick="window.location.href='/Sign-Up'">User account</button>
+	<button type="button" class="btn btn-secondary btn-lg signup-btn" onclick="window.location.href='/Sign-Up-Inc'">Company account</button>
+</div>
+<div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}

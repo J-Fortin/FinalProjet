@@ -1,0 +1,45 @@
+{% extends "base.html" %} 
+{% block title %}Message{% endblock %}
+
+<!-----Message Template ----->
+
+{% block content %}
+<br />
+<h1 align="center">Welcome to your message page, !</h1>
+<br />
+<div align="center">
+<h3>This is where you can view and manage your messages.</h3> 
+<br />
+</div>  
+<div align="center">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Message</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+             {% for message in messages %}
+            <tr>
+                <td>{{ message.company.CompanyName }}</td>
+                <td>{{ message.message }}</td>
+                <td>{{ message.time_stamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>
+                    <button type="button" class="btn btn-danger" onclick="deleteMessage({{ message.id }})">X</button>
+            <tr>
+            {% endfor %}
+        </tbody>   
+        </tr>
+</table>
+</div>  
+<div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}
+

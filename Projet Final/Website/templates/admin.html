@@ -1,0 +1,121 @@
+{% extends "base.html" %} 
+{% block title %}Admin{% endblock %}
+
+<!-----Admin Template ----->
+
+{% block content %}
+<br />
+<h1 align="center">Admin Dashboard</h1><br />
+<h3 align="center">Delete User or Company is irreversible.</h3><br />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>Email</th>
+            <th>User Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.UserName }}</td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="deleteUser({{ user.id }})">Delete User</button>
+                <a class = " btn btn-secondary" href="/changepassword?user={{user.UserName}}">Change Password</a>
+                <br />
+                <button type="" class="btn btn-warning" onclick="promoteToAdmin({{ user.id }})">Promote to Admin</button>
+                <button type="" class="btn btn-info" onclick="demoteFromAdmin({{ user.id }})">Demote from Admin</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Company ID</th>
+            <th>Email</th>
+            <th>Company Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for company in companies %}
+        <tr>
+            <td>{{ company.id }}</td>
+            <td>{{ company.email }}</td>
+            <td>{{ company.CompanyName }}</td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="deleteCompany({{ company.id }})">Delete User</button>
+                <a class = " btn btn-secondary" href="/changepassword?user={{company.CompanyName}}">Change Password</a>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Message ID</th>
+            <th>Company ID</th>
+            <th>User ID</th>
+            <th>Message</th>
+            <th>Time stamp</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for message in messages %}
+        <tr>
+            <td>{{ message.id }}</td>
+            <td>{{ message.company_id_from }}</td>
+            <td>{{ message.user_id_to }}</td>
+            <td style = "white-space: pre-line;">{{ message.message }}</td>
+            <td>{{ message.time_stamp}}</td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="deleteMessage({{ message.id }})">Delete Message</button>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Portfolio ID</th>
+            <th>User ID</th>
+            <th>Description</th>
+            <th>Expertise</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for portfolio in portfolios %}
+        <tr>
+            <td>{{ portfolio.id }}</td>
+            <td>{{ portfolio.user_id }}</td>
+            <td style = "white-space: pre-line;">{{ portfolio.description }}</td>
+            <td>{{ portfolio.expertise }}</td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="deletePortfolio({{ portfolio.id }})">Delete Portfolio</button>
+        </tr>
+        {% endfor %}
+    </tbody>
+</form>
+</table>
+<br />
+<div align="center">
+    <button type="button" class="btn btn-success" onclick="window.location.href = '/Sign-Up'">Create a User</button>
+    <button type="button" class="btn btn-success" onclick="window.location.href = '/Sign-Up-Inc'">Create a Company</button>
+</div>
+<div>
+    <br />
+    <bodyer>
+        <hr>
+        <p align="center">&copy; 2025 Our Platform. All rights reserved.</p>
+    </bodyer>
+</div>
+{% endblock %}
